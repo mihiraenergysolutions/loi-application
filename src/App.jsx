@@ -6,6 +6,7 @@ export default function App() {
 
   const [category, setCategory] = useState('Client');
   const [name, setName] = useState('');
+  const [keyName, setKeyName] = useState(0);
   const [designation, setDesignation] = useState('');
   const [signatures, setSignatures] = useState([]);
 
@@ -42,6 +43,7 @@ export default function App() {
 
     sigRef.current.clear();
     setName('');
+    setKeyName(prev => prev + 1);
     setDesignation('');
   };
 
@@ -75,6 +77,7 @@ export default function App() {
       {/* Signature Box */}
       <div style={styles.signatureWrapper}>
         <SignatureCanvas
+          key={keyName}
           ref={sigRef}
           penColor="black"
           backgroundColor="white"
